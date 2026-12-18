@@ -1,0 +1,208 @@
+/* Arvish Infotech brand site. Every rule is scoped under .arvish-infotech-page so nothing leaks into the portfolio.
+   Motion rules: UI animations stay under 400 ms; scroll-linked effects are driven by ScrollFX and are off
+   for visitors who prefer reduced motion. */
+.arvish-infotech-page {
+  --d-bg: #000; --d-ink: #ece6da; --d-ink-soft: #b3ada2; --d-brass: #c8a15a; --d-brick: #c8a15a;
+  --d-line: #2b2823; --d-card: #0e0d0a; --d-panel: #14120f; --d-danger: #e0705f;
+  --out: cubic-bezier(.23,1,.32,1); --io: cubic-bezier(.77,0,.175,1); --drawer: cubic-bezier(.32,.72,0,1);
+  background: var(--d-bg); color: var(--d-ink); min-height: 100dvh; overflow-x: clip;
+  font-family: var(--font-bv), system-ui, sans-serif; font-size: 18px; line-height: 1.55;
+}
+.arvish-infotech-page h1, .arvish-infotech-page h2, .arvish-infotech-page h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.02; margin: 0; }
+.arvish-infotech-page h1 { font-size: clamp(3rem, 12vw, 7rem); }
+.arvish-infotech-page h2 { font-size: clamp(2.1rem, 7vw, 3.8rem); margin-bottom: 34px; }
+.arvish-infotech-page h3 { font-size: 1.3rem; letter-spacing: -.01em; line-height: 1.2; }
+.arvish-infotech-page p { color: var(--d-ink-soft); max-width: 48ch; margin: 0; }
+.arvish-infotech-page a { color: inherit; }
+.arvish-infotech-page :focus-visible { outline: 2px solid var(--d-brass); outline-offset: 4px; }
+.arvish-infotech-page .w { max-width: 1100px; margin: 0 auto; padding: 0 22px; }
+.arvish-infotech-page section { padding: 80px 0 24px; }
+
+/* Buttons and links (min 48px tap targets) */
+.arvish-infotech-page .btn, .arvish-infotech-page .cta, .arvish-infotech-page button.cta, .arvish-infotech-page .menu-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 24px;
+  border-radius: 99px; border: 1px solid var(--d-line); background: var(--d-panel); color: var(--d-ink);
+  font: 600 1rem var(--font-bv), system-ui, sans-serif; text-decoration: none; cursor: pointer;
+  transition: transform 300ms cubic-bezier(.34,1.56,.64,1);
+}
+.arvish-infotech-page .btn:active, .arvish-infotech-page .cta:active, .arvish-infotech-page .menu-btn:active { transform: scale(.96); transition-duration: 90ms; }
+.arvish-infotech-page .btn.gold, .arvish-infotech-page .cta { background: var(--d-brass); color: #14100a; border: 0; }
+.arvish-infotech-page .cta.ghost { background: transparent; border: 1px solid var(--d-line); color: var(--d-ink); margin-left: 10px; }
+.arvish-infotech-page .go { display: inline-block; margin-top: 22px; color: var(--d-brass); text-decoration: none; padding: 12px 0; }
+.arvish-infotech-page .textlink { color: var(--d-brass); }
+.arvish-infotech-page .fab { position: fixed; z-index: 40; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 6px 24px #000a; }
+.arvish-infotech-page .fab[hidden] { display: none; }
+.arvish-infotech-page .fab.enquire { right: 16px; }
+.arvish-infotech-page .fab.whatsapp { right: 16px; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); background: #1f7a4d; color: #fff; border: 0; text-decoration: none; }
+
+/* Header and drawer */
+.arvish-infotech-page .top { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; position: relative; z-index: 2; }
+.arvish-infotech-page .logo { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; font-weight: 600; font-size: 1.35rem; text-decoration: none; }
+.arvish-infotech-page .logo svg { width: 40px; height: 32px; }
+.arvish-infotech-page dialog.drawer {
+  position: fixed; inset: 0 0 0 auto; height: 100%; max-height: none; width: min(88%, 420px); margin: 0 0 0 auto; border: 0;
+  background: var(--d-panel); color: var(--d-ink); padding: calc(22px + env(safe-area-inset-top, 0px)) 26px 26px;
+  transform: translateX(100%); transition: transform 280ms var(--drawer), display 280ms allow-discrete, overlay 280ms allow-discrete;
+}
+.arvish-infotech-page dialog.drawer[open] { transform: none; }
+@starting-style { .arvish-infotech-page dialog.drawer[open] { transform: translateX(100%); } }
+.arvish-infotech-page dialog.drawer::backdrop { background: #000b; }
+.arvish-infotech-page dialog.drawer ul { list-style: none; margin: 34px 0 0; padding: 0; }
+.arvish-infotech-page dialog.drawer li { border-bottom: 1px solid var(--d-line); }
+.arvish-infotech-page dialog.drawer li a { display: block; padding: 14px 0; font-size: 2rem; font-weight: 600; text-decoration: none; }
+
+/* Loader: the two halves of the logo slide in, lock together with a brass flash, then the name appears. Plays once per session. */
+.arvish-infotech-page #bv-load {
+  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #000; perspective: 700px; pointer-events: none;
+  animation: bv-fade .35s ease-out 2s forwards, bv-gone 0s 2.35s forwards;
+}
+html.bv-seen .arvish-infotech-page #bv-load { display: none; }
+.arvish-infotech-page .bv-logo { display: grid; justify-items: center; gap: 26px; }
+.arvish-infotech-page .bv-logo svg { width: min(44vw, 168px); height: auto; overflow: visible; animation: bv-tilt 1.5s var(--out) both; }
+.arvish-infotech-page .bv-logo path { fill: var(--d-ink); }
+.arvish-infotech-page .bv-logo .a { animation: bv-in-a 1s var(--out) both, bv-gold .7s ease-in-out 1s; }
+.arvish-infotech-page .bv-logo .b { animation: bv-in-b 1s var(--out) both, bv-gold .7s ease-in-out 1s; }
+.arvish-infotech-page .bv-logo b { font-size: 1.6rem; font-weight: 600; letter-spacing: -.03em; animation: bv-txt .5s var(--out) .9s both; }
+@keyframes bv-in-a { from { transform: translate(70px, -70px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes bv-in-b { from { transform: translate(-70px, 70px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes bv-gold { 50% { fill: var(--d-brass); } }
+@keyframes bv-tilt { from { transform: rotateY(-70deg) scale(.8); } to { transform: none; } }
+@keyframes bv-txt { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes bv-fade { to { opacity: 0; } }
+@keyframes bv-gone { to { visibility: hidden; } }
+
+/* Hero */
+.arvish-infotech-page .hero { position: relative; min-height: calc(88vh - 60px); display: flex; flex-direction: column; justify-content: flex-end; padding: 0 22px 40px; max-width: 1100px; margin: 0 auto; }
+.arvish-infotech-page .hero canvas { position: absolute; left: 0; top: 0; width: 100%; height: 46%; }
+.arvish-infotech-page .hero > *:not(canvas) { position: relative; }
+.arvish-infotech-page .hero p { margin: 20px 0 26px; }
+.arvish-infotech-page .hero .btn { align-self: flex-start; }
+
+/* Pages */
+.arvish-infotech-page .page { padding-top: 60px; }
+.arvish-infotech-page .page h1 { font-size: clamp(2.8rem, 10vw, 5.5rem); margin-bottom: 22px; animation: bv-mask 400ms var(--out) backwards; }
+@keyframes bv-mask { from { clip-path: inset(0 0 100% 0); transform: translateY(24px); } to { clip-path: inset(-20% -5% -20% -5%); transform: none; } }
+@keyframes bv-head { from { transform: perspective(700px) rotateX(-60deg) translateY(30px); } }
+.arvish-infotech-page .block { border-top: 1px solid var(--d-line); padding: 34px 0; animation: bv-head 400ms var(--out) 60ms backwards; }
+.arvish-infotech-page .block h2 { font-size: 1.9rem; margin-bottom: 12px; }
+.arvish-infotech-page .block p + p { margin-top: 10px; color: var(--d-ink); }
+.arvish-infotech-page .slot { margin-top: 36px; border: 1px dashed var(--d-brass); border-radius: 20px; padding: 56px 24px; animation: bv-head 400ms var(--out) 60ms backwards; }
+.arvish-infotech-page .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.arvish-infotech-page .card { display: block; border: 1px solid var(--d-line); background: var(--d-card); border-radius: 18px; padding: 24px; text-decoration: none; color: var(--d-ink); }
+.arvish-infotech-page a.card { border-color: var(--d-brass); transition: transform 160ms var(--out); }
+.arvish-infotech-page a.card:active { transform: scale(.98); }
+.arvish-infotech-page .card b { display: block; font-size: 1.3rem; margin-bottom: 6px; }
+.arvish-infotech-page .card ul { margin: 14px 0 0; padding-left: 18px; color: var(--d-ink-soft); }
+.arvish-infotech-page .page .grid .card { animation: bv-head 400ms var(--out) 60ms backwards; }
+.arvish-infotech-page [data-pile] { display: block; }
+.arvish-infotech-page [data-pile] > * { position: sticky; top: 90px; min-height: 230px; margin-bottom: 22px; background: #17140f; border-color: var(--d-brass); box-shadow: 0 -12px 30px #000c; transform-origin: 50% 0; }
+.arvish-infotech-page [data-pile] > *:nth-child(2) { top: 108px; }
+.arvish-infotech-page [data-pile] > *:nth-child(3) { top: 126px; }
+.arvish-infotech-page [data-pile] > *:nth-child(4) { top: 144px; background: var(--d-brass); color: #14100a; }
+.arvish-infotech-page [data-pile] > *:nth-child(4) p { color: #2a2112; }
+.arvish-infotech-page [data-pile] b { font-size: 2.2rem; }
+.arvish-infotech-page .steps { list-style: none; margin: 0; padding: 0 0 0 34px; position: relative; }
+.arvish-infotech-page .steps::before, .arvish-infotech-page .steps::after { content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 2px; background: var(--d-line); }
+.arvish-infotech-page .steps::after { background: var(--d-brass); transform-origin: top; transform: scaleY(var(--p, 0)); }
+.arvish-infotech-page .steps li { padding-bottom: 54px; }
+.arvish-infotech-page .steps b { display: block; font-size: 1.7rem; }
+.arvish-infotech-page details { border-top: 1px solid var(--d-line); }
+.arvish-infotech-page summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 22px 0; font-size: clamp(1.4rem, 5vw, 2.2rem); font-weight: 600; letter-spacing: -.02em; }
+.arvish-infotech-page summary::-webkit-details-marker { display: none; }
+.arvish-infotech-page summary::after { content: "+"; color: var(--d-brass); transition: transform 200ms var(--out); }
+.arvish-infotech-page details[open] summary::after { transform: rotate(45deg); animation: bv-blur 250ms var(--out); }
+.arvish-infotech-page details p { padding-bottom: 26px; }
+.arvish-infotech-page details[open] p { animation: bv-open 220ms var(--out); }
+@keyframes bv-open { from { opacity: 0; transform: translateY(-8px); } }
+@keyframes bv-blur { from { filter: blur(4px); opacity: .4; } }
+@keyframes bv-pulse { 50% { transform: scale(1.06); } }
+.arvish-infotech-page .picks { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0; }
+.arvish-infotech-page .picks [aria-pressed="true"] { background: var(--d-brass); color: #14100a; animation: bv-pulse 300ms var(--out); }
+.arvish-infotech-page #pick-out { color: var(--d-ink); min-height: 3em; }
+.arvish-infotech-page .end { background: var(--d-ink); color: #12100c; margin-top: 60px; padding: 80px 0; overflow-x: clip; }
+.arvish-infotech-page .end p { color: #4d473d; }
+.arvish-infotech-page .end .btn { background: #12100c; color: var(--d-ink); margin-top: 18px; }
+.arvish-infotech-page .contact-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: start; margin-top: 28px; }
+.arvish-infotech-page .contact-side { display: grid; gap: 18px; }
+@media (max-width: 760px) { .arvish-infotech-page .contact-grid { grid-template-columns: 1fr; } }
+
+/* Footer */
+.arvish-infotech-page .foot { border-top: 1px solid var(--d-line); margin-top: 0; padding: 30px 0 110px; color: var(--d-ink-soft); font-size: 15px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+.arvish-infotech-page .foot nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.arvish-infotech-page .foot a { color: var(--d-ink); text-decoration: none; display: inline-block; padding: 8px 0; }
+
+/* Enquiry form (used by components/arvishinfotech/ContactForm.tsx) */
+.arvish-infotech-page .contact-form { display: grid; gap: 20px; }
+.arvish-infotech-page .field label { display: block; font-weight: 600; font-size: 15px; margin-bottom: 7px; }
+.arvish-infotech-page .field .opt { color: var(--d-ink-soft); font-weight: 400; }
+.arvish-infotech-page .field input, .arvish-infotech-page .field select, .arvish-infotech-page .field textarea {
+  width: 100%; box-sizing: border-box; min-height: 48px; padding: 11px 13px; background: var(--d-panel); color: var(--d-ink);
+  border: 1px solid #6d675c; border-radius: 12px; font: inherit; font-size: 16px; color-scheme: dark;
+}
+.arvish-infotech-page .field textarea { min-height: 112px; resize: vertical; }
+.arvish-infotech-page .field input::placeholder, .arvish-infotech-page .field textarea::placeholder { color: #7f786c; }
+.arvish-infotech-page .field.invalid input, .arvish-infotech-page .field.invalid select { border-color: var(--d-danger); }
+.arvish-infotech-page .field .hint { color: var(--d-ink-soft); font-size: 14px; margin-top: 7px; }
+.arvish-infotech-page .field .err { color: #f2a092; font-size: 14.5px; margin-top: 7px; }
+.arvish-infotech-page .contact-form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 560px) { .arvish-infotech-page .contact-form .two { grid-template-columns: 1fr; } }
+.arvish-infotech-page .field.consent { display: grid; gap: 4px; }
+.arvish-infotech-page .field.consent .hint { margin: 0 0 8px; line-height: 1.5; }
+.arvish-infotech-page .field label.check { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; padding: 6px 0; font-weight: 400; font-size: 15px; color: var(--d-ink-soft); cursor: pointer; margin: 0; }
+.arvish-infotech-page .field label.check input { width: 22px; height: 22px; min-height: 0; padding: 0; margin: 1px 0 0; flex-shrink: 0; accent-color: var(--d-brass); cursor: pointer; }
+.arvish-infotech-page .field.invalid label.check input { outline: 2px solid var(--d-danger); outline-offset: 1px; }
+.arvish-infotech-page .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.arvish-infotech-page button.cta.submit { width: 100%; margin-top: 0; }
+.arvish-infotech-page button.cta:disabled { opacity: .65; cursor: wait; }
+.arvish-infotech-page .form-msg { border: 1px solid var(--d-danger); border-radius: 12px; padding: 12px 14px; font-size: 15px; color: var(--d-ink); }
+.arvish-infotech-page .form-done { border-top: 3px solid var(--d-brass); }
+.arvish-infotech-page .form-done:focus { outline: none; }
+.arvish-infotech-page .form-done p { margin-top: 8px; animation: bv-pulse 400ms var(--out); }
+
+/* AI helper */
+.arvish-infotech-page .fab.ask { left: 16px; }
+.arvish-infotech-page .chat { position: fixed; z-index: 45; left: 12px; right: 12px; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); max-width: 420px; max-height: min(70dvh, 560px); display: flex; flex-direction: column; background: var(--d-panel); border: 1px solid var(--d-line); border-radius: 20px; box-shadow: 0 12px 40px #000c; overflow: hidden; animation: bv-head 280ms var(--out) backwards; }
+.arvish-infotech-page .chat[hidden] { display: none; }
+.arvish-infotech-page .chat header { display: flex; justify-content: space-between; align-items: center; padding: 8px 8px 8px 18px; border-bottom: 1px solid var(--d-line); font-weight: 600; }
+.arvish-infotech-page .chat .log { overflow-y: auto; padding: 14px 16px; display: grid; gap: 10px; flex: 1; font-size: 16px; }
+.arvish-infotech-page .chat .msg { padding: 10px 14px; border-radius: 14px; max-width: 88%; white-space: pre-wrap; }
+.arvish-infotech-page .chat .msg.bot { background: #1d1a14; color: var(--d-ink); justify-self: start; }
+.arvish-infotech-page .chat .msg.me { background: var(--d-brass); color: #14100a; justify-self: end; }
+.arvish-infotech-page .chat .gate, .arvish-infotech-page .chat form { padding: 12px 14px; border-top: 1px solid var(--d-line); display: grid; gap: 10px; }
+.arvish-infotech-page .chat form { grid-template-columns: 1fr auto; }
+.arvish-infotech-page .chat input[type="text"] { min-height: 48px; background: #0b0a08; color: var(--d-ink); border: 1px solid #6d675c; border-radius: 12px; padding: 0 12px; font: inherit; font-size: 16px; width: 100%; }
+.arvish-infotech-page .chat .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.arvish-infotech-page .chat .chips button { min-height: 40px; padding: 6px 14px; font-size: 14px; }
+.arvish-infotech-page .chat small { color: var(--d-ink-soft); font-size: 13px; line-height: 1.4; display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+  .arvish-infotech-page #bv-load { display: none; }
+  .arvish-infotech-page *, .arvish-infotech-page *::before, .arvish-infotech-page *::after { animation: none !important; transition: none !important; }
+}
+
+/* Blog posts */
+.arvish-infotech-page .article { max-width: 760px; }
+.arvish-infotech-page .article h1 { font-size: clamp(2.2rem, 7vw, 3.6rem); margin-top: 14px; }
+.arvish-infotech-page .article .meta { margin-top: 18px; font-size: .95rem; }
+.arvish-infotech-page .article .lead { margin: 18px 0 8px; font-size: 1.15rem; max-width: 60ch; color: var(--d-ink); }
+.arvish-infotech-page .post { margin-top: 28px; }
+.arvish-infotech-page .post p { max-width: 64ch; margin: 0 0 18px; line-height: 1.7; }
+.arvish-infotech-page .post h2 { font-size: 1.8rem; margin: 40px 0 14px; line-height: 1.15; }
+.arvish-infotech-page .post h3 { margin: 28px 0 10px; }
+.arvish-infotech-page .post ul, .arvish-infotech-page .post ol { max-width: 64ch; margin: 0 0 18px; padding-left: 22px; color: var(--d-ink-soft); line-height: 1.7; }
+.arvish-infotech-page .post a { color: var(--d-brass); }
+.arvish-infotech-page .post strong { color: var(--d-ink); }
+
+/* Privacy and Terms: these pages use their own utility classes, so keep the brand's big headings off them */
+.arvish-infotech-page .legal h1 { font-size: 2.4rem; margin-bottom: 16px; animation: none; }
+.arvish-infotech-page .legal h2 { font-size: 1.35rem; margin-bottom: 0; }
+.arvish-infotech-page .legal p, .arvish-infotech-page .legal li { max-width: none; }
+.arvish-infotech-page .legal section { padding: 0; }
+
+/* 3D scroll scene (Scene3D) and depth tilt (ScrollFX). The scene sits behind everything; content stays on top. */
+.arvish-infotech-page .scene3d { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: .6; }
+.arvish-infotech-page main, .arvish-infotech-page footer.foot, .arvish-infotech-page .top { position: relative; z-index: 1; }
+.arvish-infotech-page .page { perspective: 1200px; }
+.arvish-infotech-page .page .grid { perspective: 1000px; }
+.arvish-infotech-page .page .block, .arvish-infotech-page .page .grid > .card { will-change: rotate, translate; }
+@media (prefers-reduced-motion: reduce) { .arvish-infotech-page .scene3d { opacity: .35; } }
