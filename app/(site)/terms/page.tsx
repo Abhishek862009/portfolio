@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+
+import { withOg } from '@/lib/og';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 
@@ -8,12 +10,12 @@ import { PRIVACY_EMAIL, PRIVACY_PATH } from '@/lib/privacy';
 // the site and the business actually run; have a lawyer review it before relying on it for client contracts.
 const UPDATED = '12 December 2026';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withOg({
   title: 'Terms of Use',
   description:
     'Terms for using arvish.xyz and the Arvish Infotech website, including how enquiries, the AI helper, project scope, price, timeline and ownership are handled.',
   alternates: { canonical: '/terms' },
-};
+}, '/terms');
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (

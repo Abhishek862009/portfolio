@@ -9,7 +9,7 @@ const SITE = 'https://www.arvish.xyz';
 
 // lastModified only changes when a page really changes. Update the date next to a page when you edit it.
 const SITE_UPDATED = new Date('2026-12-15');
-const LEGAL_UPDATED = new Date('2026-12-12');
+const LEGAL_UPDATED = new Date('2026-12-20');
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts();
