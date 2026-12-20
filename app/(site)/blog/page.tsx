@@ -1,16 +1,14 @@
 import type { Metadata } from 'next';
-
-import { withOg } from '@/lib/og';
 import Link from 'next/link';
 
 import { JsonLd, breadcrumbs } from '@/components/arvishinfotech/JsonLd';
 import { getAllPosts } from '@/lib/blog';
 
-export const metadata: Metadata = withOg({
+export const metadata: Metadata = {
   title: 'Blog: Website Advice for Business Owners',
   description: 'Plain advice for businesses getting a website made, from what to prepare before you start to what to agree before work begins.',
   alternates: { canonical: '/blog' },
-}, '/blog');
+};
 
 export default function ArvishInfotechBlog() {
   const posts = getAllPosts().filter((p) => p.tags.includes('arvish-infotech'));

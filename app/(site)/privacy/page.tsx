@@ -1,17 +1,14 @@
 import type { Metadata } from 'next';
-
-import { CookieChoiceButton } from '@/components/CookieChoiceButton';
-import { withOg } from '@/lib/og';
 import type { ReactNode } from 'react';
 
 import { NOTICE_VERSION, PRIVACY_EMAIL, PRIVACY_PATH } from '@/lib/privacy';
 
-export const metadata: Metadata = withOg({
+export const metadata: Metadata = {
   title: 'Privacy Notice',
   description:
     'What personal data arvish.xyz and Arvish Infotech collect through the contact forms and the Arvish Infotech AI helper, why, who handles it, and how to withdraw consent, correct, erase or complain.',
   alternates: { canonical: PRIVACY_PATH },
-}, '/privacy');
+};
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -80,9 +77,8 @@ export default function PrivacyPage() {
         </p>
         <p>
           <strong className="text-frost">Purpose:</strong> to read your message and contact you about it by email or
-          phone. Nothing else. I do not use it for marketing lists and I do not sell it. I do not give the details
-          you type in the form to advertisers. The only thing that goes to Meta is a signal that an enquiry was sent,
-          and only if you accepted the Meta Pixel (see “Tracking, cookies and browser storage” below).
+          phone. Nothing else. I do not use it for marketing lists, I do not sell it, and I do not share
+          it for advertising.
         </p>
         <p>
           The forms ask for your consent before they send anything. If you email me directly instead
@@ -114,10 +110,6 @@ export default function PrivacyPage() {
             <strong className="text-frost">Vercel</strong>, which hosts this website, may keep standard server logs
             (such as the IP address of a visit) as part of running the site. I do not use them to identify
             visitors.
-          </li>
-          <li>
-            <strong className="text-frost">Meta Platforms</strong> receives visit and enquiry-sent signals through the
-            Meta Pixel, only if you accept it on the banner. It does not receive what you type in the forms.
           </li>
         </ul>
         <p>I do not pass your details to anyone else.</p>
@@ -159,16 +151,11 @@ export default function PrivacyPage() {
         </ul>
       </Section>
 
-      <Section title="Tracking, cookies and browser storage">
+      <Section title="What this website does not do">
         <p>
-          The Meta Pixel (Meta Platforms) is loaded only if you tap “Accept” on the banner. It measures
-          our own ads: it records which pages you visit and when an enquiry is sent, and Meta sets cookies
-          and may receive your IP address and browser details, which Meta handles under its own privacy
-          policy and which may be processed outside India. It does not send the details you type in the
-          form. If you tap “Decline”, it is not loaded. You can change your choice any time:{' '}
-          <CookieChoiceButton />. Apart from the Meta Pixel there is no other analytics or advertising
-          script. The website uses your browser&apos;s own storage for four small things, none of
-          which contains personal data or leaves your device:
+          It has no analytics, no advertising or tracking scripts, and it sets no cookies. It uses
+          your browser&apos;s own storage for three small things, none of which contains personal data
+          or leaves your device:
         </p>
         <ul className="list-disc space-y-1 pl-6">
           <li>
@@ -180,9 +167,6 @@ export default function PrivacyPage() {
           </li>
           <li>
             <code className="text-frost">bv-seen</code>: the same, for the opening animation on the Arvish Infotech pages.
-          </li>
-          <li>
-            <code className="text-frost">ab-consent</code>: your Accept or Decline choice for the Meta Pixel.
           </li>
         </ul>
         <p>

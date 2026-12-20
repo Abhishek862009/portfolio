@@ -10,7 +10,7 @@ const SITE = 'https://www.arvish.xyz';
 // lastModified only changes when a page really changes. Update the date next to a page when you edit it.
 // (/work is left out on purpose: it is set to noindex until there are real projects.)
 const SITE_UPDATED = new Date('2026-12-15');
-const LEGAL_UPDATED = new Date('2026-12-20');
+const LEGAL_UPDATED = new Date('2026-12-12');
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts();

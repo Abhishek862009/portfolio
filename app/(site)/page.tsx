@@ -1,6 +1,4 @@
 import type { Metadata } from 'next';
-
-import { withOg } from '@/lib/og';
 import Link from 'next/link';
 
 import { Hero3D } from '@/components/arvishinfotech/Hero3D';
@@ -10,12 +8,12 @@ import { GENERAL_FAQ as FAQ } from '@/data/faq';
 import { Picker } from '@/components/arvishinfotech/Picker';
 import { CONTACT_EMAIL, INSTAGRAM_URL } from '@/lib/arvish-infotech-contact';
 
-export const metadata: Metadata = withOg({
+export const metadata: Metadata = {
   title: { absolute: 'Arvish Infotech | Business Websites, Landing Pages, Redesigns' },
   alternates: { canonical: '/' },
   description:
     'Arvish Infotech is a web design studio in India. We build fast, secure business websites, landing pages and redesigns for gyms, clinics, exporters, shops and more.',
-}, '/');
+};
 
 const SITE = 'https://www.arvish.xyz';
 

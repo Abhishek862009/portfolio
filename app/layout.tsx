@@ -5,7 +5,6 @@ import { Inter } from 'next/font/google';
 import { apps, STORE_PATH } from '@/data/apps';
 
 import { LanguageProvider } from '@/components/i18n/LanguageProvider';
-import { MetaPixel } from '@/components/MetaPixel';
 
 import './globals.css';
 
@@ -23,7 +22,7 @@ export const metadata: Metadata = {
   },
   description:
     'Arvish Infotech is a web and SaaS company in India. We build fast, secure business websites, landing pages, redesigns and AI features that bring you enquiries.',
-  openGraph: { type: 'website', siteName: 'Arvish Infotech', locale: 'en_IN' },
+  openGraph: { type: 'website', siteName: 'Arvish Infotech', locale: 'en_IN', url: 'https://www.arvish.xyz' },
   twitter: { card: 'summary_large_image' },
 };
 
@@ -73,7 +72,6 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: LANG_SCRIPT }} />
       </head>
       <body>
-        <MetaPixel />
         <LanguageProvider guidePaths={GUIDE_PATHS}>
           {children}
         </LanguageProvider>

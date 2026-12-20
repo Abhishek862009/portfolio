@@ -1,17 +1,15 @@
 import type { Metadata } from 'next';
-
-import { withOg } from '@/lib/og';
 import Link from 'next/link';
 
 import { JsonLd, breadcrumbs } from '@/components/arvishinfotech/JsonLd';
 import { CONTACT_EMAIL, INSTAGRAM_URL } from '@/lib/arvish-infotech-contact';
 
-export const metadata: Metadata = withOg({
+export const metadata: Metadata = {
   title: { absolute: 'About Arvish Infotech: A Web and SaaS Company in India' },
   description:
     'Arvish Infotech is a web and SaaS company in India, founded by Abhishek (Arvish). It builds business websites and AI features with privacy planned from the start and only real proof on the page.',
   alternates: { canonical: '/about' },
-}, '/about');
+};
 
 export default function AboutPage() {
   return (

@@ -1,16 +1,14 @@
 import type { Metadata } from 'next';
-
-import { withOg } from '@/lib/og';
 import Link from 'next/link';
 
 import { JsonLd, breadcrumbs } from '@/components/arvishinfotech/JsonLd';
 
-export const metadata: Metadata = withOg({
+export const metadata: Metadata = {
   title: 'How a Website Project Works',
   description:
     'From your first message to a live website in three steps, with one round of changes included before launch, and what to keep ready before you start.',
   alternates: { canonical: '/process' },
-}, '/process');
+};
 
 export default function ProcessPage() {
   return (

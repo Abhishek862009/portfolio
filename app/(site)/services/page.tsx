@@ -1,18 +1,16 @@
 import type { Metadata } from 'next';
-
-import { withOg } from '@/lib/og';
 import Link from 'next/link';
 
 import { Faq } from '@/components/arvishinfotech/Faq';
 import { JsonLd, breadcrumbs } from '@/components/arvishinfotech/JsonLd';
 import { SERVICES_FAQ } from '@/data/faq';
 
-export const metadata: Metadata = withOg({
+export const metadata: Metadata = {
   title: 'Website Design Services',
   description:
     'A new website, a care plan for an existing site, a custom multi-page website, or AI features for your site. See what each Arvish Infotech service includes and how a project runs.',
   alternates: { canonical: '/services' },
-}, '/services');
+};
 
 export default function ServicesPage() {
   return (

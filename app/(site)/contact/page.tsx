@@ -1,17 +1,15 @@
 import type { Metadata } from 'next';
 
-import { withOg } from '@/lib/og';
-
 import { ContactForm } from '@/components/arvishinfotech/ContactForm';
 import { JsonLd, breadcrumbs } from '@/components/arvishinfotech/JsonLd';
 import { CONTACT_EMAIL, INSTAGRAM_URL } from '@/lib/arvish-infotech-contact';
 
-export const metadata: Metadata = withOg({
+export const metadata: Metadata = {
   title: { absolute: 'Contact Arvish Infotech | Start a Website Project' },
   description:
     'Tell Arvish Infotech about your business. Share your details and we will reply on WhatsApp or email about a new website or a refresh for your existing one.',
   alternates: { canonical: '/contact' },
-}, '/contact');
+};
 
 export default function ContactPage() {
   return (
