@@ -180,6 +180,12 @@ export function ContactForm() {
       (saved.status === 'fulfilled' && saved.value) || (mailed.status === 'fulfilled' && mailed.value);
 
     if (ok) {
+      // Tell Meta a lead came in (no personal data is sent, only the event).
+      try {
+        (window as unknown as { fbq?: (...a: unknown[]) => void }).fbq?.('track', 'Lead');
+      } catch {
+        /* tracking must never break the form */
+      }
       setReplyOn(payload.whatsapp ? 'WhatsApp' : 'email');
       setStatus('done');
     } else {

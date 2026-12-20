@@ -208,8 +208,6 @@ export const apps: AppEntry[] = [
     // A program the visitor runs on their own device. YouTube blocks most servers, so a
     // hosted version does not hold up; on the visitor's own connection it does. The code is
     // in its own repo, Abhishek862009/yt-saver; people get it with `git clone` (see data/guides/yt-saver.ts).
-    // `private`: the page is readable by anyone with the link, but kept out of Google and
-    // the sitemap. Remove that line to let Google list it.
     slug: 'yt-saver',
     name: 'YT Saver',
     tagline: 'Save a video in the quality you pick. Runs on your own device.',
@@ -220,7 +218,6 @@ export const apps: AppEntry[] = [
     repoUrl: 'https://github.com/Abhishek862009/yt-saver.git',
     sourceUrl: 'https://github.com/Abhishek862009/yt-saver',
     guide: ytSaverGuide,
-    private: true,
     icon: 'video',
     category: 'MultimediaApplication',
     howItWorks: [

@@ -4,6 +4,7 @@ import { Familjen_Grotesk } from 'next/font/google';
 import { ArvishInfotechHeader } from '@/components/arvishinfotech/ArvishInfotechHeader';
 import { ArvishInfotechLoader } from '@/components/arvishinfotech/ArvishInfotechLoader';
 import { ChatWidget } from '@/components/arvishinfotech/ChatWidget';
+import { Scene3D } from '@/components/arvishinfotech/Scene3D';
 import { FloatingEnquire } from '@/components/arvishinfotech/FloatingEnquire';
 import { ScrollFX } from '@/components/arvishinfotech/ScrollFX';
 import { CONTACT_EMAIL, INSTAGRAM_URL } from '@/lib/arvish-infotech-contact';
@@ -17,6 +18,7 @@ const font = Familjen_Grotesk({ subsets: ['latin'], weight: ['400', '600'], vari
 export default function ArvishInfotechLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className={`arvish-infotech-page ${font.variable}`}>
+      <Scene3D />
       <ArvishInfotechLoader />
       <ArvishInfotechHeader />
       <main>{children}</main>

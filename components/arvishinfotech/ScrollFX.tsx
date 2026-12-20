@@ -9,6 +9,7 @@ import { useEffect } from 'react';
 //   [data-pile]  children stack like cards, the earlier ones tilting back
 //   [data-slide] the element drifts sideways into place
 //   [data-steps] the line fills as the list scrolls past
+//   Cards and blocks on the inner pages (.page) tilt back in 3D as they enter and leave the screen.
 // Off completely when the visitor prefers reduced motion.
 const clamp = (x: number) => Math.max(0, Math.min(1, x));
 
@@ -24,6 +25,10 @@ export function ScrollFX() {
     );
     const slide = Array.from(document.querySelectorAll<HTMLElement>('[data-slide]'));
     const steps = document.querySelector<HTMLElement>('[data-steps]');
+    // Uses the separate `rotate` and `translate` properties, so it never clashes with the transforms above.
+    const depth = Array.from(document.querySelectorAll<HTMLElement>('.page .grid > .card, .page .block')).filter(
+      (el) => !el.closest('[data-turn], [data-pile]')
+    );
     let raf = 0;
 
     const move = () => {
@@ -46,6 +51,12 @@ export function ScrollFX() {
         const k = 1 - clamp((h - el.getBoundingClientRect().top) / (h * 0.6));
         el.style.transform = `translateX(${-k * 60}px)`;
       });
+      depth.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        const k = Math.max(-1, Math.min(1, (r.top + r.height / 2 - h / 2) / (h / 2)));
+        el.style.rotate = `1 0 0 ${(k * 9).toFixed(2)}deg`;
+        el.style.translate = `0 0 ${(-Math.abs(k) * 50).toFixed(1)}px`;
+      });
       if (steps) {
         const r = steps.getBoundingClientRect();
         steps.style.setProperty('--p', String(clamp((h * 0.7 - r.top) / r.height)));
@@ -61,6 +72,10 @@ export function ScrollFX() {
     return () => {
       window.removeEventListener('scroll', request);
       window.removeEventListener('resize', request);
+      depth.forEach((el) => {
+        el.style.rotate = '';
+        el.style.translate = '';
+      });
       if (raf) cancelAnimationFrame(raf);
     };
   }, [pathname]);

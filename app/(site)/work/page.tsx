@@ -21,10 +21,6 @@ export default function WorkPage() {
           <b>Griishma Classes (demo)</b>
           <p>A multi-page website for an English and Spoken English institute: courses, faculty, results and contact.</p>
         </a>
-        <a className="card" href="/golden-harvest.html">
-          <b>Golden Harvest Exports (demo)</b>
-          <p>A demo exporter website. It is not a real company.</p>
-        </a>
       </div>
       <div className="slot" style={{ marginTop: 36 }}>
         <p>Want to be the first real project here?</p>

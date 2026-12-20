@@ -39,7 +39,18 @@ const nextConfig = {
   },
   // Old addresses keep working and pass their search ranking to the new ones (one hop, no chains).
   async redirects() {
+    // Renamed posts first, so an old prefixed address goes straight to the final page in ONE hop.
+    const renamed = [
+      ['/blog/bidevlink-5-things-every-exporter-website-needs', '/blog/arvish-infotech-5-things-every-exporter-website-needs'],
+      ['/blog/who-is-arvish-abhishek-founder-of-bidevlink', '/about'],
+      ['/blog/who-is-arvish-abhishek-founder-of-arvish-infotech', '/about'],
+    ];
+    const oldPrefixes = ['/arvishinfotech', '/arvish-infotech', '/bidevlink'];
+    const oneHop = oldPrefixes.flatMap((prefix) =>
+      renamed.map(([from, to]) => ({ source: `${prefix}${from}`, destination: to, permanent: true }))
+    );
     return [
+      ...oneHop,
       { source: '/arvishinfotech', destination: '/', permanent: true },
       { source: '/arvishinfotech/:path*', destination: '/:path*', permanent: true },
       { source: '/arvish-infotech', destination: '/', permanent: true },

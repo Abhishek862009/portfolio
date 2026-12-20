@@ -1,6 +1,8 @@
-// Brand loader: two rings slide out behind the name, turn in 3D and settle back. Server-rendered so that
-// it also hides itself (CSS only) when JavaScript is off. The tiny script marks sessions that have already
-// seen it, so returning visitors never get a flash of it.
+import { LOGO_BOTTOM, LOGO_TOP, LOGO_VIEWBOX } from './ArvishInfotechLogo';
+
+// Brand loader: the two halves of the logo slide in along the diagonal, lock together with a brass flash, then the
+// name appears. Server-rendered so that it also hides itself (CSS only) when JavaScript is off. The tiny script marks
+// sessions that have already seen it, so returning visitors never get a flash of it.
 export function ArvishInfotechLoader() {
   return (
     <>
@@ -11,9 +13,11 @@ export function ArvishInfotechLoader() {
         }}
       />
       <div id="bv-load" aria-hidden="true">
-        <div className="bv-rings">
-          <i />
-          <i />
+        <div className="bv-logo">
+          <svg viewBox={LOGO_VIEWBOX} focusable="false">
+            <path className="a" d={LOGO_TOP} />
+            <path className="b" d={LOGO_BOTTOM} />
+          </svg>
           <b>Arvish Infotech</b>
         </div>
       </div>

@@ -83,11 +83,9 @@ export const niches: Niche[] = [
     ],
     faq: [
       ['Do exporters need their own website?', 'It helps. Buyers often look up a supplier before replying, and a clear site makes you easier to trust than a listing alone.'],
-      ['Can you show a sample?', 'Yes, there is a sample exporter site below. It is a demonstration, not a real company.'],
       ['Can the site list products without prices?', 'Yes. Many exporters ask buyers to send an enquiry for a quote.'],
     ],
     post: { slug: 'arvish-infotech-5-things-every-exporter-website-needs', title: '5 things every exporter website needs' },
-    sample: { href: '/golden-harvest.html', label: 'Open the sample exporter site (a demo)' },
   },
 ];
 

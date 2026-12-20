@@ -3,12 +3,13 @@ import Link from 'next/link';
 
 import { JsonLd, breadcrumbs } from '@/components/arvishinfotech/JsonLd';
 import { getNiche } from '@/data/niches';
+import { withOg } from '@/lib/og';
 
 const SITE = 'https://www.arvish.xyz';
 
 export function nicheMetadata(slug: string): Metadata {
   const n = getNiche(slug);
-  return { title: { absolute: `${n.title} | Arvish Infotech` }, description: n.description, alternates: { canonical: n.path } };
+  return withOg({ title: { absolute: `${n.title} | Arvish Infotech` }, description: n.description, alternates: { canonical: n.path } }, n.path);
 }
 
 export function NichePage({ slug }: { slug: string }) {

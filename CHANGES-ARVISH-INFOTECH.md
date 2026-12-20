@@ -28,7 +28,7 @@
 
 ## Update (15 December, later)
 - Instagram is now instagram.com/arvishinfotech (lib/arvish-infotech-contact.ts, app/layout.tsx, founder blog post).
-- /work lists 3 demos: Choudhary Digital Studio, Griishma Classes, Golden Harvest Exports.
+- /work lists 2 demos: Choudhary Digital Studio, Griishma Classes.
 
 ## Update (15 December, evening)
 - Removed the "who is Arvish" blog (redirects to /about). Founder wording is now "founder of Arvish Infotech, a web and SaaS company" everywhere.
@@ -37,3 +37,22 @@
 - FAQs moved to data/faq.ts (13 general, 5 on Services); FAQ schema is generated from the same list.
 - 6 new blog posts (how to get a website made, pages a small business needs, how to choose a builder,
   domain/hosting/SSL, website vs landing page, AI integration).
+
+## Update (18 December): SEO fixes
+- Added the missing page /ai-integration-for-websites (it was in the sitemap, llms.txt and 4 links, but returned 404).
+- YT Saver is no longer noindex: removed `private: true`, so its page and guides are indexable and in the sitemap.
+- Old prefixed addresses of the renamed blog posts now redirect in one hop (no chains).
+- /golden-harvest.html (demo) is noindex via header. Removed an empty leftover folder and a stale sitemap comment.
+
+## Update (18 December, later)
+- Golden Harvest demo removed completely (page, /work card, exporter page link, blog mention, header rule).
+- 3D scroll layer for the Arvish Infotech pages (app/(site) only; /about/founder, /apps and /projects are untouched):
+  components/arvishinfotech/Scene3D.tsx (brass wireframe tunnel, camera moves with scroll) and a depth tilt for cards/blocks
+  in ScrollFX.tsx. Brand colours unchanged. Off/still for reduced motion; removed if WebGL is missing.
+- New blog post: enquiry-form-or-booking-system-gym-clinic-exporter-website.
+
+## Update (18 December, logo)
+- New logo (two halves along a diagonal) traced to SVG: components/arvishinfotech/ArvishInfotechLogo.tsx. Used in the header.
+- Loader redone with the logo: halves slide in, lock with a brass flash, then the name appears (CSS only, once per session,
+  off for reduced motion).
+- Favicon (app/icon.svg, icon.png, apple-icon.png) and public/logo.png (transparent) updated; Organization schema now has `logo`.
