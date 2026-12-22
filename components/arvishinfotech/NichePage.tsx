@@ -49,6 +49,12 @@ export function NichePage({ slug }: { slug: string }) {
           ))}
         </div>
       </div>
+      {n.extra?.map(([h, body]) => (
+        <div className="block" key={h}>
+          <h2>{h}</h2>
+          <p style={{ maxWidth: '60ch' }}>{body}</p>
+        </div>
+      ))}
       {n.sample && (
         <p style={{ marginTop: 28 }}>
           <a className="textlink" href={n.sample.href}>{n.sample.label}</a>
@@ -63,6 +69,16 @@ export function NichePage({ slug }: { slug: string }) {
           </details>
         ))}
       </div>
+      {n.related && (
+        <div className="block">
+          <h2>Related</h2>
+          {n.related.map(([href, label]) => (
+            <p key={href}>
+              <Link className="textlink" href={href}>{label}</Link>
+            </p>
+          ))}
+        </div>
+      )}
       {n.post && (
         <p>
           Read more: <Link className="textlink" href={`/blog/${n.post.slug}`}>{n.post.title}</Link>

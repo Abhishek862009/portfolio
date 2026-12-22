@@ -1,5 +1,5 @@
 // The industry pages (/gym-website-design and so on). One object per page; the page text comes from here.
-// Only plain, true statements: no prices, no client names, no results promised.
+// Only plain, true statements: no client names, no results promised. Prices only where the owner confirmed them.
 export interface Niche {
   slug: string;
   path: string;
@@ -11,6 +11,8 @@ export interface Niche {
   needsTitle?: string;
   needs: [string, string][];
   faq: [string, string][];
+  extra?: [string, string][]; // extra sections: [heading, paragraph]
+  related?: [string, string][]; // [href, label]
   post?: { slug: string; title: string };
   sample?: { href: string; label: string };
 }
@@ -37,9 +39,20 @@ export const niches: Niche[] = [
       ['How do I choose a website design agency in Surat?', 'Ask to see sample work, check who will own the domain and code, get the scope and price in writing, and ask what support you get after launch.'],
       ['How much does a website cost in Surat?', 'Business websites from Arvish Infotech range from ₹3,999 to ₹9,999. The final price depends on the number of pages and features, and is agreed in writing before work starts.'],
       ['What decides the cost of a website?', 'The number of pages, the features you need, who writes the content and how much ongoing care you want.'],
+      ['Do you build websites for businesses in Surat?', 'Yes. Arvish Infotech designs and builds business websites, landing pages and redesigns for businesses in Surat.'],
       ['Which company is best for web design in Surat?', 'The best one is the one whose past work, scope and price you can check. Ask for sample sites, a written scope and who owns the domain before you pay.'],
       ['How do I choose a website design company?', 'Compare sample work, the written scope, the price, how many changes are included and what support you get after launch. Avoid quotes without a list of what is included.'],
       ['Will my website rank first on Google?', 'No one can honestly promise that. A fast, clear site with useful content gives you a better chance.'],
+    ],
+    extra: [
+      ['Web development company in Surat for small and growing businesses', 'Arvish Infotech is a web development company for Surat businesses that need a clear, fast website without a large budget. We plan the pages with you, build the site, and test it on mobile before it goes live.'],
+      ['Website developers in Surat: what we build', 'Business websites, landing pages for an offer or a campaign, and redesigns of old sites that are slow or hard to use on a phone. Each one has a WhatsApp button and an enquiry form so a visitor can reach you in one tap.'],
+      ['Website design in Surat: how it works', 'You tell us what your business does. We agree the pages, the features and the price in writing. Business websites range from ₹3,999 to ₹9,999 depending on pages and features. Then we design, build, test and launch.'],
+    ],
+    related: [
+      ['/low-cost-website-design-surat', 'Low cost website design in Surat from ₹3,999'],
+      ['/blog/website-design-company-in-surat-kaise-chunein', 'Surat mein website design company kaise chunein'],
+      ['/blog/textile-saree-traders-ke-liye-website-surat', 'Textile aur saree traders ke liye website'],
     ],
     post: { slug: 'website-banwane-ka-kharcha-surat', title: 'Surat mein website banwane ka kharcha' },
   },
