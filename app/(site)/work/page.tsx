@@ -21,6 +21,10 @@ export default function WorkPage() {
           <b>Griishma Classes (demo)</b>
           <p>A multi-page website for an English and Spoken English institute: courses, faculty, results and contact.</p>
         </a>
+        <a className="card" href="/demo-salon" target="_blank" rel="noopener noreferrer">
+          <b>Luxe Demo Salon (demo)</b>
+          <p>A unisex salon website with services, a blog and WhatsApp booking. All names, numbers and ratings are placeholders.</p>
+        </a>
       </div>
       <div className="slot" style={{ marginTop: 36 }}>
         <p>Want to be the first real project here?</p>

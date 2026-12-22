@@ -25,6 +25,8 @@ export default function ArvishInfotechLayout({ children }: { children: React.Rea
       <footer className="foot w">
         <span>© {new Date().getFullYear()} Arvish Infotech</span>
         <nav aria-label="Footer">
+          <Link href="/website-design-surat">Surat</Link>
+          <Link href="/low-cost-website-design-surat">Low cost websites</Link>
           <Link href="/services">Services</Link>
           <Link href="/process">How it works</Link>
           <Link href="/blog">Blog</Link>

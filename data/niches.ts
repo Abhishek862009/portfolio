@@ -17,6 +17,57 @@ export interface Niche {
 
 export const niches: Niche[] = [
   {
+    slug: 'surat',
+    path: '/website-design-surat',
+    name: 'Surat businesses',
+    title: 'Website Design & Development Company in Surat',
+    description:
+      'Website design and development for Surat businesses: textile traders, jewellery exporters, manufacturers, clinics, gyms and shops. Sites from ₹3,999, built to bring enquiries.',
+    h1: 'Website design and development company for Surat businesses',
+    answer:
+      'Arvish Infotech designs business websites, landing pages and redesigns for businesses in Surat. Each site is made to load fast on a phone, explain what you sell and let a buyer enquire on WhatsApp or through a form.',
+    needsTitle: 'What a Surat business website needs',
+    needs: [
+      ['Textile and saree traders', 'A clear catalogue with fabric details and a WhatsApp enquiry button for wholesale buyers.'],
+      ['Diamond and jewellery firms', 'Company details, certifications you actually hold and a proper enquiry route for buyers.'],
+      ['Manufacturers and exporters', 'Products, specifications and capacity, written so a buyer far away can judge quickly.'],
+      ['Clinics, gyms and shops', 'Timings, location, photos and one easy button to book or call.'],
+    ],
+    faq: [
+      ['How do I choose a website design agency in Surat?', 'Ask to see sample work, check who will own the domain and code, get the scope and price in writing, and ask what support you get after launch.'],
+      ['How much does a website cost in Surat?', 'Business websites from Arvish Infotech range from ₹3,999 to ₹9,999. The final price depends on the number of pages and features, and is agreed in writing before work starts.'],
+      ['What decides the cost of a website?', 'The number of pages, the features you need, who writes the content and how much ongoing care you want.'],
+      ['Which company is best for web design in Surat?', 'The best one is the one whose past work, scope and price you can check. Ask for sample sites, a written scope and who owns the domain before you pay.'],
+      ['How do I choose a website design company?', 'Compare sample work, the written scope, the price, how many changes are included and what support you get after launch. Avoid quotes without a list of what is included.'],
+      ['Will my website rank first on Google?', 'No one can honestly promise that. A fast, clear site with useful content gives you a better chance.'],
+    ],
+    post: { slug: 'website-banwane-ka-kharcha-surat', title: 'Surat mein website banwane ka kharcha' },
+  },
+  {
+    slug: 'surat-low-cost',
+    path: '/low-cost-website-design-surat',
+    name: 'small businesses in Surat',
+    title: 'Low Cost Website Design in Surat from ₹3,999',
+    description:
+      'Low cost website design in Surat from ₹3,999 to ₹9,999 for small businesses. Mobile-friendly sites with WhatsApp enquiry, price agreed in writing first.',
+    h1: 'Low cost website design in Surat, from ₹3,999',
+    answer:
+      'Arvish Infotech builds affordable business websites for Surat shops, traders, clinics and service businesses. Sites range from ₹3,999 to ₹9,999 depending on pages and features, and the price is agreed in writing before work starts.',
+    needsTitle: 'What a small business website should have',
+    needs: [
+      ['Fast on a phone', 'Most customers open your site on mobile, so it has to load quickly and read clearly.'],
+      ['WhatsApp enquiry', 'One tap to message you, plus a simple enquiry form.'],
+      ['Clear pages', 'What you sell, where you are, your timings and how to contact you.'],
+      ['Price in writing', 'You know what is included before any work starts.'],
+    ],
+    faq: [
+      ['What is the cheapest website design price in Surat?', 'Arvish Infotech websites start from ₹3,999. The final price depends on the number of pages and features, and is agreed in writing first.'],
+      ['Is a low cost website good enough for my business?', 'For many small businesses, yes: a few clear pages, a phone-friendly layout and a WhatsApp button are enough to start getting enquiries.'],
+      ['What makes the price go up?', 'More pages, features such as online payments or booking, and content that has to be written or photographed for you.'],
+    ],
+    post: { slug: 'website-banwane-ka-kharcha-surat', title: 'Surat mein website banwane ka kharcha' },
+  },
+  {
     slug: 'gym',
     path: '/gym-website-design',
     name: 'gyms and fitness studios',

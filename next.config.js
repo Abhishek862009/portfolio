@@ -67,6 +67,7 @@ const nextConfig = {
       // Hisaab is a standalone static page in public/hisaab. Next does not
       // serve a folder's index.html on its own, so map the clean URL to it.
       { source: '/hisaab', destination: '/hisaab/index.html' },
+      { source: '/demo-salon', destination: '/demo-salon/index.html' },
     ];
   },
 };

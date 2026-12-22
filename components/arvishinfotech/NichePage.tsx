@@ -25,7 +25,7 @@ export function NichePage({ slug }: { slug: string }) {
               name: n.h1,
               serviceType: 'Website design',
               provider: { '@id': `${SITE}/#organization` },
-              areaServed: 'IN',
+              areaServed: n.slug.startsWith('surat') ? { '@type': 'City', name: 'Surat' } : 'IN',
               url: SITE + n.path,
               description: n.description,
             },
